@@ -1,0 +1,29 @@
+[
+    {
+        "id": "1",
+        "name": "Wireless Headphones",
+        "category": "electronics",
+        "features": "Noise-cancelling, 30-hour battery",
+        "image": "https://via.placeholder.com/100",
+        "price": 99.99,
+        "deliveryDate": "2023-10-15"
+    },
+    {
+        "id": "2",
+        "name": "Cotton T-Shirt",
+        "category": "clothing",
+        "features": "100% cotton, various sizes",
+        "image": "https://via.placeholder.com/100",
+        "price": 19.99,
+        "deliveryDate": "2023-10-10"
+    },
+    {
+        "id": "3",
+        "name": "JavaScript Book",
+        "category": "books",
+        "features": "Comprehensive guide, 500 pages",
+        "image": "https://via.placeholder.com/100",
+        "price": 29.99,
+        "deliveryDate": "2023-10-12"
+    }
+]

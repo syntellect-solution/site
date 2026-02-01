@@ -1,0 +1,239 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const loginBtn = document.getElementById('loginBtn');
+    const authSection = document.getElementById('authSection');
+    const searchSection = document.getElementById('searchSection');
+    const loginForm = document.getElementById('loginForm');
+    const searchForm = document.getElementById('searchForm');
+    const resultsDiv = document.getElementById('results');
+    const purchaseBtn = document.getElementById('purchaseBtn');
+    const purchaseModal = document.getElementById('purchaseModal');
+    const purchaseForm = document.getElementById('purchaseForm');
+    const selectedProductsTextarea = document.getElementById('selectedProducts');
+    const closeModal = document.querySelector('.close');
+
+    let isLoggedIn = false;
+    let selectedProducts = [];
+
+    // Toggle login section
+    loginBtn.addEventListener('click', () => {
+        authSection.classList.toggle('hidden');
+    });
+
+    // Handle login (simulated)
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        // Simulate authentication (in real app, call backend API)
+        if (username && password) {
+            isLoggedIn = true;
+            authSection.classList.add('hidden');
+            searchSection.classList.remove('hidden');
+            loginBtn.textContent = 'Logout';
+        } else {
+            alert('Invalid credentials');
+        }
+    });
+
+    // Handle search
+    searchForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const productName = document.getElementById('productName').value;
+        const category = document.getElementById('category').value;
+
+        // Simulate internet search (in real app, call API like Google Custom Search)
+        // For demo, load from mockData.json
+        const response = await fetch('mockData.json');
+        const data = await response.json();
+        const filteredResults = data.filter(product =>
+            product.name.toLowerCase().includes(productName.toLowerCase()) &&
+            (!category || product.category === category)
+        );
+
+        displayResults(filteredResults);
+    });
+
+    // Display search results
+    function displayResults(products) {
+        resultsDiv.innerHTML = '';
+        selectedProducts = [];
+        products.forEach(product => {
+            const productDiv = document.createElement('div');
+            productDiv.className = 'product';
+            productDiv.innerHTML = `
+                <input type="checkbox" data-id="${product.id}">
+                <img src="${product.image}" alt="${product.name}">
+                <div class="product-details">
+                    <h3>${product.name}</h3>
+                    <p><strong>Features:</strong> ${product.features}</p>
+                    <p><strong>Price:</strong> $${product.price}</p>
+                    <p><strong>Delivery:</strong> ${product.deliveryDate}</p>
+                </div>
+            `;
+            resultsDiv.appendChild(productDiv);
+        });
+        purchaseBtn.classList.remove('hidden');
+    }
+
+    // Handle product selection
+    resultsDiv.addEventListener('change', (e) => {
+        if (e.target.type === 'checkbox') {
+            const productId = e.target.dataset.id;
+            const product = Array.from(resultsDiv.querySelectorAll('.product')).find(p =>
+                p.querySelector('input').dataset.id === productId
+            );
+            if (e.target.checked) {
+                selectedProducts.push(productId);
+            } else {
+                selectedProducts = selectedProducts.filter(id => id !== productId);
+            }
+        }
+    });
+
+    // Open purchase modal
+    purchaseBtn.addEventListener('click', () => {
+        if (selectedProducts.length === 0) {
+            alert('Please select at least one product.');
+            return;
+        }
+        // Populate textarea with selected products (simplified)
+        selectedProductsTextarea.value = selectedProducts.join(', ');
+        purchaseModal.classList.remove('hidden');
+    });
+
+    // Close modal
+    closeModal.addEventListener('click', () => {
+        purchaseModal.classList.add('hidden');
+    });
+
+    // Handle purchase request submission
+    purchaseForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('userEmail').value;
+        // Simulate sending request (in real app, call backend API)
+        alert(`Purchase request submitted for products: ${selectedProducts.join(', ')}. A representative will contact ${email} soon.`);
+        purchaseModal.classList.add('hidden');
+        // Reset selections
+        selectedProducts = [];
+        document.querySelectorAll('#results input[type="checkbox"]').forEach(cb => cb.checked = false);
+    });
+});document.addEventListener('DOMContentLoaded', () => {
+    const loginBtn = document.getElementById('loginBtn');
+    const authSection = document.getElementById('authSection');
+    const searchSection = document.getElementById('searchSection');
+    const loginForm = document.getElementById('loginForm');
+    const searchForm = document.getElementById('searchForm');
+    const resultsDiv = document.getElementById('results');
+    const purchaseBtn = document.getElementById('purchaseBtn');
+    const purchaseModal = document.getElementById('purchaseModal');
+    const purchaseForm = document.getElementById('purchaseForm');
+    const selectedProductsTextarea = document.getElementById('selectedProducts');
+    const closeModal = document.querySelector('.close');
+
+    let isLoggedIn = false;
+    let selectedProducts = [];
+
+    // Toggle login section
+    loginBtn.addEventListener('click', () => {
+        authSection.classList.toggle('hidden');
+    });
+
+    // Handle login (simulated)
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        // Simulate authentication (in real app, call backend API)
+        if (username && password) {
+            isLoggedIn = true;
+            authSection.classList.add('hidden');
+            searchSection.classList.remove('hidden');
+            loginBtn.textContent = 'Logout';
+        } else {
+            alert('Invalid credentials');
+        }
+    });
+
+    // Handle search
+    searchForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const productName = document.getElementById('productName').value;
+        const category = document.getElementById('category').value;
+
+        // Simulate internet search (in real app, call API like Google Custom Search)
+        // For demo, load from mockData.json
+        const response = await fetch('mockData.json');
+        const data = await response.json();
+        const filteredResults = data.filter(product =>
+            product.name.toLowerCase().includes(productName.toLowerCase()) &&
+            (!category || product.category === category)
+        );
+
+        displayResults(filteredResults);
+    });
+
+    // Display search results
+    function displayResults(products) {
+        resultsDiv.innerHTML = '';
+        selectedProducts = [];
+        products.forEach(product => {
+            const productDiv = document.createElement('div');
+            productDiv.className = 'product';
+            productDiv.innerHTML = `
+                <input type="checkbox" data-id="${product.id}">
+                <img src="${product.image}" alt="${product.name}">
+                <div class="product-details">
+                    <h3>${product.name}</h3>
+                    <p><strong>Features:</strong> ${product.features}</p>
+                    <p><strong>Price:</strong> $${product.price}</p>
+                    <p><strong>Delivery:</strong> ${product.deliveryDate}</p>
+                </div>
+            `;
+            resultsDiv.appendChild(productDiv);
+        });
+        purchaseBtn.classList.remove('hidden');
+    }
+
+    // Handle product selection
+    resultsDiv.addEventListener('change', (e) => {
+        if (e.target.type === 'checkbox') {
+            const productId = e.target.dataset.id;
+            const product = Array.from(resultsDiv.querySelectorAll('.product')).find(p =>
+                p.querySelector('input').dataset.id === productId
+            );
+            if (e.target.checked) {
+                selectedProducts.push(productId);
+            } else {
+                selectedProducts = selectedProducts.filter(id => id !== productId);
+            }
+        }
+    });
+
+    // Open purchase modal
+    purchaseBtn.addEventListener('click', () => {
+        if (selectedProducts.length === 0) {
+            alert('Please select at least one product.');
+            return;
+        }
+        // Populate textarea with selected products (simplified)
+        selectedProductsTextarea.value = selectedProducts.join(', ');
+        purchaseModal.classList.remove('hidden');
+    });
+
+    // Close modal
+    closeModal.addEventListener('click', () => {
+        purchaseModal.classList.add('hidden');
+    });
+
+    // Handle purchase request submission
+    purchaseForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('userEmail').value;
+        // Simulate sending request (in real app, call backend API)
+        alert(`Purchase request submitted for products: ${selectedProducts.join(', ')}. A representative will contact ${email} soon.`);
+        purchaseModal.classList.add('hidden');
+        // Reset selections
+        selectedProducts = [];
+        document.querySelectorAll('#results input[type="checkbox"]').forEach(cb => cb.checked = false);
+    });
+});
